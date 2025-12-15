@@ -1,0 +1,9 @@
+spring:
+  mvc:
+    apiversion:
+      default: v1.0
+      use:
+        header: API-Version
+
+server:
+  port: 8085
