@@ -9,9 +9,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/users")
 public class UserController {
 
-    /* ------------------------------------------------------------------
-    feat: Versioning d'API Natif - Versioning par Header HTTP
-     --------------------------------------------------------------------*/
+    /* -----------------------------------------------------------------------
+    feat: Versioning d'API Natif - Versioning par Header HTTP/Query parameter
+     ------------------------------------------------------------------------*/
     //Version v1.0
     @GetMapping(value = "/{id}", version="v1.0")
     public UserV1 getUserV1(@PathVariable Long id) {

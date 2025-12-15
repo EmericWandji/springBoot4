@@ -3,7 +3,7 @@ spring:
     apiversion:
       default: v1.0
       use:
-        path-segment: 1
+        query-param: version
 
 server:
   port: 8085
