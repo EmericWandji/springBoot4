@@ -24,4 +24,19 @@ public class UserController {
         return new UserV2(id, "Emeric Wandji", "emericwandji@mail.com");
     }
 
+    /* ------------------------------------------------------------------
+    feat: Versioning d'API Natif - Versioning par Path Segment
+     --------------------------------------------------------------------*/
+    //Version v1.0
+    @GetMapping(value = "/{version}/{id}", version="v1.0")
+    public UserV1 getUserV1PathSegment(@PathVariable Long id) {
+        return new UserV1(id, "Emeric Wandji");
+    }
+
+    //Version v2.0
+    @GetMapping(value = "/{version}/{id}", version="v2.0")
+    public UserV2 getUserV2PathSegment(@PathVariable Long id) {
+        return new UserV2(id, "Emeric Wandji", "emericwandji@mail.com");
+    }
+
 }
