@@ -2,6 +2,7 @@ package org.demo.springboot4.config;
 
 
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.MediaType;
 import org.springframework.web.servlet.config.annotation.ApiVersionConfigurer;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
@@ -11,10 +12,12 @@ public class ApiVersionConfig implements WebMvcConfigurer {
     @Override
     public void configureApiVersioning(ApiVersionConfigurer configurer) {
 
-        // Utilise un paramètre de requête nommé "version"
-        configurer.useQueryParam("version");
+        // Indique à Spring de chercher un paramètre nommé "version"
+        // dans le Content-Type "application/json"
+        configurer.useMediaTypeParameter(MediaType.valueOf("application/json"), "version");
 
         // Optionnel : définir les versions supportées et la version par défaut
-        // configurer.addSupportedVersions("v1", "v2").setDefaultVersion("v1");
+         configurer.addSupportedVersions("v1.0", "v2.0")
+                 .setDefaultVersion("v2.0");
     }
 }

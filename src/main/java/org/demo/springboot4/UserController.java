@@ -39,4 +39,20 @@ public class UserController {
         return new UserV2(id, "Emeric Wandji", "emericwandji@mail.com");
     }
 
+
+    /* -----------------------------------------------------------------------------
+    feat: Versioning d'API Natif - Versioning par Media type (Content-Type ou Accept)
+     ------------------------------------------------------------------------------*/
+    // Spring cherchera un en-tête Accept contenant le paramètre 'version=v1.0'
+    @GetMapping(value = "/{id}", version="v1.0", produces = "application/json")
+    public UserV1 getUserV1MediaType(@PathVariable Long id) {
+        return new UserV1(id, "John");
+    }
+
+    // Spring cherchera un en-tête Accept contenant le paramètre 'version=v2.0'
+    @GetMapping(value = "/{id}", version="v2.0", produces = "application/json")
+    public UserV2 getUserV2MediaType(@PathVariable Long id) {
+        return new UserV2(id, "John", "john@mail.com");
+    }
+
 }
