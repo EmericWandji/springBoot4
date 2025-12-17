@@ -1,9 +1,11 @@
 spring:
   mvc:
     apiversion:
-      default: v1.0
-      use:
-        query-param: version
+      # Stratégie : cherche le paramètre "version" dans l'en-tête Accept
+      media-type-parameter:
+        "application/json": "version"
+      # Sécurité : définit la version utilisée si aucune n'est fournie par le client
+      default-version: "v1.0"
 
 server:
   port: 8085
