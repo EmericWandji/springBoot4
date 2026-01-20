@@ -13,7 +13,7 @@ public class ApiVersionConfig implements WebMvcConfigurer {
     public void configureApiVersioning(ApiVersionConfigurer configurer) {
         // 1. Stratégie Segment de Chemin : /{version}/users/1
         // Le "0" signifie que la version est le tout premier segment après le contexte
-        configurer.usePathSegment(0);
+//        configurer.usePathSegment(0);
 
         // 2. Stratégie En-tête : X-API-Version: v1.0
 //        configurer.useRequestHeader("API-Version");
@@ -26,8 +26,6 @@ public class ApiVersionConfig implements WebMvcConfigurer {
         // 4. Type de Média (Content Negotiation) : Accept: application/json;version=v1.0
         configurer.useMediaTypeParameter(MediaType.valueOf("application/json"), "version");
 
-        // Version par défaut si aucune n'est fournie
-        configurer.setDefaultVersion("v1.0");
         // Optionnel : définir les versions supportées et la version par défaut
          configurer.addSupportedVersions("v1.0", "v2.0")
                  .setDefaultVersion("v2.0");
